@@ -24,7 +24,6 @@ PRICES = {"gpt-5.1": (0.15, 0.60)}
 RETRYABLE = (RateLimitError, APIConnectionError, APITimeoutError, InternalServerError)
 
 """
-
 ####### SAMPLE CODE #######
 
 user_query = input ("Ask your query : ")
@@ -94,6 +93,7 @@ class LLMClient:
             request_messages = self.messages
         else:
             request_messages = messages
+        kwargs["n"] = 1
         resp = self._retry(self.client.chat.completions.create, model=model, messages=request_messages, **kwargs)
         if use_history:
             self.messages.append({"role": "assistant", "content": resp.choices[0].message.content})
@@ -146,7 +146,7 @@ class LLMClient:
         t0, ttft, parts, usage = time.time(), None, [], None
         stream = self._retry(self.client.chat.completions.create,
         model=self.model,
-        messages=messages, stream=True, max_tokens=400,
+        messages=messages, stream=True, n=1, max_tokens=400,
         stream_options={"include_usage": True})
         for chunk in stream:
             if chunk.choices and chunk.choices[0].delta.content:
