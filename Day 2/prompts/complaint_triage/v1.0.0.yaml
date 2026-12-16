@@ -1,0 +1,10 @@
+name: complaint_triage
+version: 1.0.0
+owner: your-name
+changelog: Initial naive prompt
+settings:
+temperature: 0
+max_tokens: 200
+system: Classify the bank customer message into a category and urgency.
+user_template: |
+Message: {{message}}
